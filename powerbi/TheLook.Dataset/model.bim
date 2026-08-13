@@ -1,0 +1,1447 @@
+{
+  "name": "TheLook",
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-US",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "FactSessions",
+        "columns": [
+          {
+            "name": "session_id",
+            "dataType": "string",
+            "sourceColumn": "session_id",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "user_key",
+            "dataType": "int64",
+            "sourceColumn": "user_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "session_date_utc",
+            "dataType": "dateTime",
+            "sourceColumn": "session_date_utc",
+            "summarizeBy": "none",
+            "dataCategory": "Uncategorized",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "session_traffic_source",
+            "dataType": "string",
+            "sourceColumn": "session_traffic_source",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "browser",
+            "dataType": "string",
+            "sourceColumn": "browser",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "country",
+            "dataType": "string",
+            "sourceColumn": "country",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "session_duration_sec",
+            "dataType": "int64",
+            "sourceColumn": "session_duration_sec",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "event_count",
+            "dataType": "int64",
+            "sourceColumn": "event_count",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_bounce",
+            "dataType": "boolean",
+            "sourceColumn": "is_bounce",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "saw_homepage",
+            "dataType": "boolean",
+            "sourceColumn": "saw_homepage",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "saw_department_page",
+            "dataType": "boolean",
+            "sourceColumn": "saw_department_page",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "reached_product",
+            "dataType": "boolean",
+            "sourceColumn": "reached_product",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "reached_cart",
+            "dataType": "boolean",
+            "sourceColumn": "reached_cart",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "reached_purchase",
+            "dataType": "boolean",
+            "sourceColumn": "reached_purchase",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "explicitly_cancelled",
+            "dataType": "boolean",
+            "sourceColumn": "explicitly_cancelled",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "abandoned_cart",
+            "dataType": "boolean",
+            "sourceColumn": "abandoned_cart",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "converted",
+            "dataType": "boolean",
+            "sourceColumn": "converted",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "furthest_stage",
+            "dataType": "string",
+            "sourceColumn": "furthest_stage",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "drop_off_step",
+            "dataType": "string",
+            "sourceColumn": "drop_off_step",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "path_signature",
+            "dataType": "string",
+            "sourceColumn": "path_signature",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "order_link_confidence",
+            "dataType": "string",
+            "sourceColumn": "order_link_confidence",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "has_linked_order",
+            "dataType": "boolean",
+            "sourceColumn": "has_linked_order",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "net_revenue",
+            "dataType": "double",
+            "sourceColumn": "net_revenue",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "gross_revenue",
+            "dataType": "double",
+            "sourceColumn": "gross_revenue",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FactSessions",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = GoogleBigQuery.Database([BillingProject=\"claude-code-kabir-6035\"]),",
+                "    Project = Source{[Name=\"claude-code-kabir-6035\"]}[Data],",
+                "    Schema = Project{[Name=\"thelook_analytics\"]}[Data],",
+                "    View = Schema{[Name=\"vw_session_funnel\"]}[Data],",
+                "    Kept = Table.SelectColumns(View, {\"user_id\", \"session_id\", \"session_date_utc\", \"session_traffic_source\", \"browser\", \"country\", \"session_duration_sec\", \"event_count\", \"is_bounce\", \"saw_homepage\", \"saw_department_page\", \"reached_product\", \"reached_cart\", \"reached_purchase\", \"explicitly_cancelled\", \"abandoned_cart\", \"converted\", \"furthest_stage\", \"drop_off_step\", \"path_signature\", \"order_link_confidence\", \"has_linked_order\", \"net_revenue\", \"gross_revenue\"}),",
+                "    Renamed = Table.RenameColumns(Kept, {{\"user_id\", \"user_key\"}}),",
+                "    // 73% of sessions are anonymous. A null foreign key would silently",
+                "    // drop them from every customer-filtered visual, understating traffic",
+                "    // roughly threefold, so they are routed to the Unknown member (-1).",
+                "    UnknownKey = Table.ReplaceValue(Renamed, null, -1, Replacer.ReplaceValue, {\"user_key\"})",
+                "in",
+                "    UnknownKey"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "FactOrderItems",
+        "columns": [
+          {
+            "name": "order_item_id",
+            "dataType": "int64",
+            "sourceColumn": "order_item_id",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "order_id",
+            "dataType": "int64",
+            "sourceColumn": "order_id",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "user_key",
+            "dataType": "int64",
+            "sourceColumn": "user_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "product_id",
+            "dataType": "int64",
+            "sourceColumn": "product_id",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "order_date_utc",
+            "dataType": "dateTime",
+            "sourceColumn": "order_date_utc",
+            "summarizeBy": "none",
+            "dataCategory": "Uncategorized",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "shipped_date",
+            "dataType": "dateTime",
+            "sourceColumn": "shipped_date",
+            "summarizeBy": "none",
+            "dataCategory": "Uncategorized",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "delivered_date",
+            "dataType": "dateTime",
+            "sourceColumn": "delivered_date",
+            "summarizeBy": "none",
+            "dataCategory": "Uncategorized",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "product_category",
+            "dataType": "string",
+            "sourceColumn": "product_category",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "product_brand",
+            "dataType": "string",
+            "sourceColumn": "product_brand",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "product_department",
+            "dataType": "string",
+            "sourceColumn": "product_department",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "fulfilling_dc_id",
+            "dataType": "int64",
+            "sourceColumn": "fulfilling_dc_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "fulfilling_dc_name",
+            "dataType": "string",
+            "sourceColumn": "fulfilling_dc_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "customer_country",
+            "dataType": "string",
+            "sourceColumn": "customer_country",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "customer_state",
+            "dataType": "string",
+            "sourceColumn": "customer_state",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_domestic_us",
+            "dataType": "boolean",
+            "sourceColumn": "is_domestic_us",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "order_status",
+            "dataType": "string",
+            "sourceColumn": "order_status",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_returned",
+            "dataType": "boolean",
+            "sourceColumn": "is_returned",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "fulfillment_hours",
+            "dataType": "int64",
+            "sourceColumn": "fulfillment_hours",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "transit_hours",
+            "dataType": "int64",
+            "sourceColumn": "transit_hours",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "sale_price",
+            "dataType": "double",
+            "sourceColumn": "sale_price",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "cost",
+            "dataType": "double",
+            "sourceColumn": "cost",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "gross_margin",
+            "dataType": "double",
+            "sourceColumn": "gross_margin",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "actual_dc_km",
+            "dataType": "double",
+            "sourceColumn": "actual_dc_km",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "nearest_stocked_km",
+            "dataType": "double",
+            "sourceColumn": "nearest_stocked_km",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "excess_distance_km",
+            "dataType": "double",
+            "sourceColumn": "excess_distance_km",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "excess_distance_pct",
+            "dataType": "double",
+            "sourceColumn": "excess_distance_pct",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_suboptimal_fulfillment",
+            "dataType": "boolean",
+            "sourceColumn": "is_suboptimal_fulfillment",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "excess_freight_cost_usd",
+            "dataType": "double",
+            "sourceColumn": "excess_freight_cost_usd",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FactOrderItems",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = GoogleBigQuery.Database([BillingProject=\"claude-code-kabir-6035\"]),",
+                "    Project = Source{[Name=\"claude-code-kabir-6035\"]}[Data],",
+                "    Schema = Project{[Name=\"thelook_analytics\"]}[Data],",
+                "    View = Schema{[Name=\"vw_supply_chain_ops\"]}[Data],",
+                "    Kept = Table.SelectColumns(View, {\"user_id\", \"shipped_at\", \"delivered_at\", \"order_item_id\", \"order_id\", \"product_id\", \"order_date_utc\", \"product_category\", \"product_brand\", \"product_department\", \"fulfilling_dc_id\", \"fulfilling_dc_name\", \"customer_country\", \"customer_state\", \"is_domestic_us\", \"order_status\", \"is_returned\", \"fulfillment_hours\", \"transit_hours\", \"sale_price\", \"cost\", \"gross_margin\", \"actual_dc_km\", \"nearest_stocked_km\", \"excess_distance_km\", \"excess_distance_pct\", \"is_suboptimal_fulfillment\", \"excess_freight_cost_usd\"}),",
+                "    Renamed = Table.RenameColumns(Kept, {{\"user_id\", \"user_key\"}}),",
+                "    // Date-only keys for the two INACTIVE role-playing relationships.",
+                "    ShipDate = Table.AddColumn(Renamed, \"shipped_date\", each Date.From([shipped_at]), type date),",
+                "    DelivDate = Table.AddColumn(ShipDate, \"delivered_date\", each Date.From([delivered_at]), type date),",
+                "    Dropped = Table.RemoveColumns(DelivDate, {\"shipped_at\", \"delivered_at\"})",
+                "in",
+                "    Dropped"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "FactCustomerSnap",
+        "columns": [
+          {
+            "name": "user_key",
+            "dataType": "int64",
+            "sourceColumn": "user_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "recency_days",
+            "dataType": "int64",
+            "sourceColumn": "recency_days",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "frequency_orders",
+            "dataType": "int64",
+            "sourceColumn": "frequency_orders",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "monetary_net_revenue",
+            "dataType": "double",
+            "sourceColumn": "monetary_net_revenue",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "total_net_margin",
+            "dataType": "double",
+            "sourceColumn": "total_net_margin",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "total_units",
+            "dataType": "int64",
+            "sourceColumn": "total_units",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "total_returned_units",
+            "dataType": "int64",
+            "sourceColumn": "total_returned_units",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "return_rate",
+            "dataType": "double",
+            "sourceColumn": "return_rate",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "tenure_days",
+            "dataType": "int64",
+            "sourceColumn": "tenure_days",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "r_quintile",
+            "dataType": "int64",
+            "sourceColumn": "r_quintile",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "f_quintile",
+            "dataType": "int64",
+            "sourceColumn": "f_quintile",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "m_quintile",
+            "dataType": "int64",
+            "sourceColumn": "m_quintile",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "rfm_total",
+            "dataType": "int64",
+            "sourceColumn": "rfm_total",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "historical_ltv_margin",
+            "dataType": "double",
+            "sourceColumn": "historical_ltv_margin",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "avg_order_value",
+            "dataType": "double",
+            "sourceColumn": "avg_order_value",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "margin_rate",
+            "dataType": "double",
+            "sourceColumn": "margin_rate",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "orders_per_year",
+            "dataType": "double",
+            "sourceColumn": "orders_per_year",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "retention_factor",
+            "dataType": "double",
+            "sourceColumn": "retention_factor",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "predicted_ltv_12m",
+            "dataType": "double",
+            "sourceColumn": "predicted_ltv_12m",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "total_ltv",
+            "dataType": "double",
+            "sourceColumn": "total_ltv",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FactCustomerSnap",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = GoogleBigQuery.Database([BillingProject=\"claude-code-kabir-6035\"]),",
+                "    Project = Source{[Name=\"claude-code-kabir-6035\"]}[Data],",
+                "    Schema = Project{[Name=\"thelook_analytics\"]}[Data],",
+                "    View = Schema{[Name=\"vw_customer_rfm_ltv\"]}[Data],",
+                "    Kept = Table.SelectColumns(View, {\"user_id\", \"recency_days\", \"frequency_orders\", \"monetary_net_revenue\", \"total_net_margin\", \"total_units\", \"total_returned_units\", \"return_rate\", \"tenure_days\", \"r_quintile\", \"f_quintile\", \"m_quintile\", \"rfm_total\", \"historical_ltv_margin\", \"avg_order_value\", \"margin_rate\", \"orders_per_year\", \"retention_factor\", \"predicted_ltv_12m\", \"total_ltv\"}),",
+                "    Renamed = Table.RenameColumns(Kept, {{\"user_id\", \"user_key\"}})",
+                "in",
+                "    Renamed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimCustomer",
+        "columns": [
+          {
+            "name": "user_key",
+            "dataType": "int64",
+            "sourceColumn": "user_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "gender",
+            "dataType": "string",
+            "sourceColumn": "gender",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "country",
+            "dataType": "string",
+            "sourceColumn": "country",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "state",
+            "dataType": "string",
+            "sourceColumn": "state",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "city",
+            "dataType": "string",
+            "sourceColumn": "city",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "acquisition_source",
+            "dataType": "string",
+            "sourceColumn": "acquisition_source",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "signup_date_utc",
+            "dataType": "dateTime",
+            "sourceColumn": "signup_date_utc",
+            "summarizeBy": "none",
+            "dataCategory": "Uncategorized",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "has_purchased",
+            "dataType": "boolean",
+            "sourceColumn": "has_purchased",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "preferred_category",
+            "dataType": "string",
+            "sourceColumn": "preferred_category",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "rfm_segment",
+            "dataType": "string",
+            "sourceColumn": "rfm_segment",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "rfm_score",
+            "dataType": "string",
+            "sourceColumn": "rfm_score",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_lapsed",
+            "dataType": "boolean",
+            "sourceColumn": "is_lapsed",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "first_order_date_utc",
+            "dataType": "dateTime",
+            "sourceColumn": "first_order_date_utc",
+            "summarizeBy": "none",
+            "dataCategory": "Uncategorized",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "cohort_month",
+            "dataType": "dateTime",
+            "sourceColumn": "cohort_month",
+            "summarizeBy": "none",
+            "dataCategory": "Uncategorized",
+            "formatString": "yyyy-mm-dd"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimCustomer",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = GoogleBigQuery.Database([BillingProject=\"claude-code-kabir-6035\"]),",
+                "    Project = Source{[Name=\"claude-code-kabir-6035\"]}[Data],",
+                "    Schema = Project{[Name=\"thelook_analytics\"]}[Data],",
+                "    View = Schema{[Name=\"vw_customer_rfm_ltv\"]}[Data],",
+                "    // PII (email, first_name, last_name) is deliberately NOT selected.",
+                "    Kept = Table.SelectColumns(View, {\"user_id\", \"gender\", \"country\", \"state\", \"city\", \"acquisition_source\", \"signup_date_utc\", \"has_purchased\", \"preferred_category\", \"rfm_segment\", \"rfm_score\", \"is_lapsed\", \"first_order_date_utc\"}),",
+                "    Renamed = Table.RenameColumns(Kept, {{\"user_id\", \"user_key\"}}),",
+                "    Cohort = Table.AddColumn(Renamed, \"cohort_month\", each if [first_order_date_utc] = null then null else Date.StartOfMonth([first_order_date_utc]), type date),",
+                "    // Unknown member for anonymous sessions -- see FactSessions.",
+                "    UnknownRow = Table.FromRecords({[user_key = -1, gender = \"Unknown\", country = \"Unknown\", state = \"Unknown\", city = \"Unknown\", acquisition_source = \"Unknown\", signup_date_utc = null, has_purchased = false, preferred_category = \"Unknown\", rfm_segment = \"Anonymous / Not signed in\", rfm_score = null, is_lapsed = false, first_order_date_utc = null, cohort_month = null]}),",
+                "    Combined = Table.Combine({Cohort, UnknownRow}),",
+                "    Typed = Table.TransformColumnTypes(Combined, {",
+                "        {\"user_key\", Int64.Type}, {\"gender\", type text}, {\"country\", type text},",
+                "        {\"state\", type text}, {\"city\", type text}, {\"acquisition_source\", type text},",
+                "        {\"signup_date_utc\", type date}, {\"has_purchased\", type logical},",
+                "        {\"preferred_category\", type text}, {\"rfm_segment\", type text},",
+                "        {\"rfm_score\", type text}, {\"is_lapsed\", type logical},",
+                "        {\"first_order_date_utc\", type date}, {\"cohort_month\", type date}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimDate",
+        "columns": [
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Date",
+            "summarizeBy": "none",
+            "dataCategory": "Uncategorized",
+            "formatString": "yyyy-mm-dd",
+            "isKey": true
+          },
+          {
+            "name": "Year",
+            "dataType": "int64",
+            "sourceColumn": "Year",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Quarter",
+            "dataType": "string",
+            "sourceColumn": "Quarter",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "MonthNo",
+            "dataType": "int64",
+            "sourceColumn": "MonthNo",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "MonthName",
+            "dataType": "string",
+            "sourceColumn": "MonthName",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "MonthStart",
+            "dataType": "dateTime",
+            "sourceColumn": "MonthStart",
+            "summarizeBy": "none",
+            "dataCategory": "Uncategorized",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "YearMonth",
+            "dataType": "string",
+            "sourceColumn": "YearMonth",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "DayOfWeekNo",
+            "dataType": "int64",
+            "sourceColumn": "DayOfWeekNo",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "WeekdayName",
+            "dataType": "string",
+            "sourceColumn": "WeekdayName",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "IsWeekend",
+            "dataType": "boolean",
+            "sourceColumn": "IsWeekend",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimDate",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    StartDate = #date(2019, 1, 1),",
+                "    EndDate = #date(2026, 12, 31),",
+                "    DayCount = Duration.Days(EndDate - StartDate) + 1,",
+                "    Dates = List.Dates(StartDate, DayCount, #duration(1, 0, 0, 0)),",
+                "    AsTable = Table.FromList(Dates, Splitter.SplitByNothing(), {\"Date\"}),",
+                "    T0 = Table.TransformColumnTypes(AsTable, {{\"Date\", type date}}),",
+                "    T1 = Table.AddColumn(T0, \"Year\", each Date.Year([Date]), Int64.Type),",
+                "    T2 = Table.AddColumn(T1, \"Quarter\", each \"Q\" & Text.From(Date.QuarterOfYear([Date])), type text),",
+                "    T3 = Table.AddColumn(T2, \"MonthNo\", each Date.Month([Date]), Int64.Type),",
+                "    T4 = Table.AddColumn(T3, \"MonthName\", each Date.MonthName([Date]), type text),",
+                "    T5 = Table.AddColumn(T4, \"MonthStart\", each Date.StartOfMonth([Date]), type date),",
+                "    T6 = Table.AddColumn(T5, \"YearMonth\", each Date.ToText([Date], \"yyyy-MM\"), type text),",
+                "    T7 = Table.AddColumn(T6, \"DayOfWeekNo\", each Date.DayOfWeek([Date], Day.Monday), Int64.Type),",
+                "    T8 = Table.AddColumn(T7, \"WeekdayName\", each Date.DayOfWeekName([Date]), type text),",
+                "    T9 = Table.AddColumn(T8, \"IsWeekend\", each Date.DayOfWeek([Date], Day.Monday) >= 5, type logical)",
+                "in",
+                "    T9"
+              ]
+            }
+          }
+        ],
+        "dataCategory": "Time"
+      },
+      {
+        "name": "DimFunnelStage",
+        "columns": [
+          {
+            "name": "StageOrder",
+            "dataType": "int64",
+            "sourceColumn": "StageOrder",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "StageName",
+            "dataType": "string",
+            "sourceColumn": "StageName",
+            "summarizeBy": "none",
+            "sortByColumn": "StageOrder"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimFunnelStage",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(",
+                "        type table [StageOrder = Int64.Type, StageName = text],",
+                "        {{1, \"Product View\"}, {2, \"Add to Cart\"}, {3, \"Purchase\"}})",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "ParamServiceLevel",
+        "columns": [
+          {
+            "name": "ServiceLevel",
+            "dataType": "double",
+            "sourceColumn": "ServiceLevel",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "ParamServiceLevel",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    // Generated as integers then divided, so the slicer shows 0.90 rather",
+                "    // than 0.9000000000000001 from accumulated floating-point addition.",
+                "    Whole = List.Numbers(80, 20, 1),",
+                "    Values = List.Transform(Whole, each _ / 100),",
+                "    AsTable = Table.FromList(Values, Splitter.SplitByNothing(), {\"ServiceLevel\"}),",
+                "    Typed = Table.TransformColumnTypes(AsTable, {{\"ServiceLevel\", type number}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "ParamCAC",
+        "columns": [
+          {
+            "name": "CAC",
+            "dataType": "int64",
+            "sourceColumn": "CAC",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "ParamCAC",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Values = List.Numbers(5, 20, 5),",
+                "    AsTable = Table.FromList(Values, Splitter.SplitByNothing(), {\"CAC\"}),",
+                "    Typed = Table.TransformColumnTypes(AsTable, {{\"CAC\", Int64.Type}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "_Measures",
+        "columns": [
+          {
+            "name": "_",
+            "dataType": "int64",
+            "sourceColumn": "_",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "_Measures",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [_ = Int64.Type], {{1}})",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Sessions",
+            "expression": [
+              "COUNTROWS ( FactSessions )"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "Base"
+          },
+          {
+            "name": "Units Shipped",
+            "expression": [
+              "COUNTROWS ( FactOrderItems )"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "Base"
+          },
+          {
+            "name": "Gross Revenue",
+            "expression": [
+              "SUM ( FactOrderItems[sale_price] )"
+            ],
+            "formatString": "\"$\"#,0",
+            "displayFolder": "Base"
+          },
+          {
+            "name": "Net Revenue",
+            "expression": [
+              "CALCULATE ( SUM ( FactOrderItems[sale_price] ), FactOrderItems[is_returned] = FALSE () )"
+            ],
+            "formatString": "\"$\"#,0",
+            "displayFolder": "Base"
+          },
+          {
+            "name": "COGS",
+            "expression": [
+              "CALCULATE ( SUM ( FactOrderItems[cost] ), FactOrderItems[is_returned] = FALSE () )"
+            ],
+            "formatString": "\"$\"#,0",
+            "displayFolder": "Base"
+          },
+          {
+            "name": "Gross Margin",
+            "expression": [
+              "[Net Revenue] - [COGS]"
+            ],
+            "formatString": "\"$\"#,0",
+            "displayFolder": "Base"
+          },
+          {
+            "name": "Gross Margin %",
+            "expression": [
+              "DIVIDE ( [Gross Margin], [Net Revenue] )"
+            ],
+            "formatString": "0.0%",
+            "displayFolder": "Base"
+          },
+          {
+            "name": "Customers",
+            "expression": [
+              "DISTINCTCOUNT ( FactCustomerSnap[user_key] )"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "Base"
+          },
+          {
+            "name": "Sessions Reached Product",
+            "expression": [
+              "CALCULATE ( [Sessions], FactSessions[reached_product] = TRUE () )"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "Funnel"
+          },
+          {
+            "name": "Sessions Reached Cart",
+            "expression": [
+              "CALCULATE ( [Sessions], FactSessions[reached_cart] = TRUE () )"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "Funnel"
+          },
+          {
+            "name": "Sessions Reached Purchase",
+            "expression": [
+              "CALCULATE ( [Sessions], FactSessions[reached_purchase] = TRUE () )"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "Funnel"
+          },
+          {
+            "name": "Product to Cart Rate",
+            "expression": [
+              "DIVIDE ( [Sessions Reached Cart], [Sessions Reached Product] )"
+            ],
+            "formatString": "0.0%",
+            "displayFolder": "Funnel"
+          },
+          {
+            "name": "Cart to Purchase Rate",
+            "expression": [
+              "DIVIDE ( [Sessions Reached Purchase], [Sessions Reached Cart] )"
+            ],
+            "formatString": "0.0%",
+            "displayFolder": "Funnel"
+          },
+          {
+            "name": "Session Conversion Rate",
+            "expression": [
+              "DIVIDE ( [Sessions Reached Purchase], [Sessions] )"
+            ],
+            "formatString": "0.0%",
+            "displayFolder": "Funnel"
+          },
+          {
+            "name": "Bounce Rate",
+            "expression": [
+              "DIVIDE ( CALCULATE ( [Sessions], FactSessions[is_bounce] = TRUE () ), [Sessions] )"
+            ],
+            "formatString": "0.0%",
+            "displayFolder": "Funnel"
+          },
+          {
+            "name": "Explicit Cart Abandonment Rate",
+            "expression": [
+              "DIVIDE ( CALCULATE ( [Sessions], FactSessions[abandoned_cart] = TRUE () ), [Sessions Reached Cart] )"
+            ],
+            "formatString": "0.0%",
+            "displayFolder": "Funnel"
+          },
+          {
+            "name": "Funnel Sessions",
+            "expression": [
+              "SWITCH ( SELECTEDVALUE ( DimFunnelStage[StageOrder] ), 1, [Sessions Reached Product], 2, [Sessions Reached Cart], 3, [Sessions Reached Purchase], BLANK () )"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "Funnel"
+          },
+          {
+            "name": "Funnel Step Conversion",
+            "expression": [
+              "SWITCH ( SELECTEDVALUE ( DimFunnelStage[StageOrder] ), 1, 1, 2, [Product to Cart Rate], 3, [Cart to Purchase Rate], BLANK () )"
+            ],
+            "formatString": "0.0%",
+            "displayFolder": "Funnel"
+          },
+          {
+            "name": "Funnel Drop-off Sessions",
+            "expression": [
+              "VAR ThisStage = [Funnel Sessions]",
+              "VAR PriorStage =",
+              "    SWITCH ( SELECTEDVALUE ( DimFunnelStage[StageOrder] ),",
+              "        1, [Sessions], 2, [Sessions Reached Product], 3, [Sessions Reached Cart] )",
+              "RETURN",
+              "    PriorStage - ThisStage"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "Funnel"
+          },
+          {
+            "name": "Avg Fulfillment Hours",
+            "expression": [
+              "AVERAGE ( FactOrderItems[fulfillment_hours] )"
+            ],
+            "formatString": "#,0.00",
+            "displayFolder": "Supply Chain"
+          },
+          {
+            "name": "Avg Fulfillment Days",
+            "expression": [
+              "DIVIDE ( [Avg Fulfillment Hours], 24 )"
+            ],
+            "formatString": "#,0.00",
+            "displayFolder": "Supply Chain"
+          },
+          {
+            "name": "Avg Transit Hours",
+            "expression": [
+              "AVERAGE ( FactOrderItems[transit_hours] )"
+            ],
+            "formatString": "#,0.00",
+            "displayFolder": "Supply Chain"
+          },
+          {
+            "name": "Units Delivered",
+            "expression": [
+              "CALCULATE ( [Units Shipped],",
+              "    USERELATIONSHIP ( FactOrderItems[delivered_date], DimDate[Date] ),",
+              "    NOT ISBLANK ( FactOrderItems[delivered_date] ) )"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "Supply Chain"
+          },
+          {
+            "name": "% Suboptimal Fulfillment",
+            "expression": [
+              "DIVIDE ( CALCULATE ( [Units Shipped], FactOrderItems[is_suboptimal_fulfillment] = TRUE () ), [Units Shipped] )"
+            ],
+            "formatString": "0.0%",
+            "displayFolder": "Supply Chain"
+          },
+          {
+            "name": "Excess Freight Cost",
+            "expression": [
+              "SUM ( FactOrderItems[excess_freight_cost_usd] )"
+            ],
+            "formatString": "\"$\"#,0",
+            "displayFolder": "Supply Chain"
+          },
+          {
+            "name": "Avoidable Distance %",
+            "expression": [
+              "DIVIDE ( SUM ( FactOrderItems[excess_distance_km] ), SUM ( FactOrderItems[actual_dc_km] ) )"
+            ],
+            "formatString": "0.0%",
+            "displayFolder": "Supply Chain"
+          },
+          {
+            "name": "Return Rate",
+            "expression": [
+              "DIVIDE ( CALCULATE ( [Units Shipped], FactOrderItems[is_returned] = TRUE () ), [Units Shipped] )"
+            ],
+            "formatString": "0.0%",
+            "displayFolder": "Supply Chain"
+          },
+          {
+            "name": "Gross Margin % PM",
+            "expression": [
+              "CALCULATE ( [Gross Margin %], DATEADD ( DimDate[Date], -1, MONTH ) )"
+            ],
+            "formatString": "0.0%",
+            "displayFolder": "Supply Chain"
+          },
+          {
+            "name": "Gross Margin % MoM (pp)",
+            "expression": [
+              "VAR Curr = [Gross Margin %]",
+              "VAR Prev = [Gross Margin % PM]",
+              "RETURN",
+              "    IF ( NOT ISBLANK ( Prev ), Curr - Prev )"
+            ],
+            "formatString": "+0.0;-0.0;0.0\" pp\"",
+            "displayFolder": "Supply Chain"
+          },
+          {
+            "name": "Service Level",
+            "expression": [
+              "SELECTEDVALUE ( ParamServiceLevel[ServiceLevel], 0.95 )"
+            ],
+            "formatString": "0.0%",
+            "displayFolder": "Inventory"
+          },
+          {
+            "name": "Service Level z",
+            "expression": [
+              "NORM.S.INV ( [Service Level] )"
+            ],
+            "formatString": "#,0.00",
+            "displayFolder": "Inventory"
+          },
+          {
+            "name": "Avg Daily Demand",
+            "expression": [
+              "VAR Days = DISTINCTCOUNT ( FactOrderItems[order_date_utc] )",
+              "RETURN",
+              "    DIVIDE ( [Units Shipped], Days )"
+            ],
+            "formatString": "#,0.00",
+            "displayFolder": "Inventory"
+          },
+          {
+            "name": "Sigma Demand",
+            "expression": [
+              "VAR DailyTotals =",
+              "    ADDCOLUMNS ( VALUES ( FactOrderItems[order_date_utc] ), \"@Units\", CALCULATE ( [Units Shipped] ) )",
+              "RETURN",
+              "    STDEVX.P ( DailyTotals, [@Units] )"
+            ],
+            "formatString": "#,0.00",
+            "displayFolder": "Inventory"
+          },
+          {
+            "name": "Avg Lead Time Days",
+            "expression": [
+              "DIVIDE ( AVERAGE ( FactOrderItems[fulfillment_hours] ), 24 )"
+            ],
+            "formatString": "#,0.00",
+            "displayFolder": "Inventory"
+          },
+          {
+            "name": "SD Lead Time Days",
+            "expression": [
+              "DIVIDE ( STDEV.S ( FactOrderItems[fulfillment_hours] ), 24 )"
+            ],
+            "formatString": "#,0.00",
+            "displayFolder": "Inventory"
+          },
+          {
+            "name": "Safety Stock Units",
+            "expression": [
+              "VAR z      = [Service Level z]",
+              "VAR dbar   = [Avg Daily Demand]",
+              "VAR sigmaD = [Sigma Demand]",
+              "VAR Lbar   = [Avg Lead Time Days]",
+              "VAR sigmaL = [SD Lead Time Days]",
+              "RETURN",
+              "    z * SQRT ( Lbar * sigmaD ^ 2 + dbar ^ 2 * sigmaL ^ 2 )"
+            ],
+            "formatString": "#,0.00",
+            "displayFolder": "Inventory"
+          },
+          {
+            "name": "Safety Stock (Demand Only)",
+            "expression": [
+              "[Service Level z] * SQRT ( [Avg Lead Time Days] * [Sigma Demand] ^ 2 )"
+            ],
+            "formatString": "#,0.00",
+            "displayFolder": "Inventory"
+          },
+          {
+            "name": "Reorder Point Units",
+            "expression": [
+              "[Avg Daily Demand] * [Avg Lead Time Days] + [Safety Stock Units]"
+            ],
+            "formatString": "#,0.00",
+            "displayFolder": "Inventory"
+          },
+          {
+            "name": "Safety Stock Coverage Days",
+            "expression": [
+              "DIVIDE ( [Safety Stock Units], [Avg Daily Demand] )"
+            ],
+            "formatString": "#,0.00",
+            "displayFolder": "Inventory"
+          },
+          {
+            "name": "Safety Stock Working Capital",
+            "expression": [
+              "[Safety Stock Units] * AVERAGE ( FactOrderItems[cost] )"
+            ],
+            "formatString": "\"$\"#,0",
+            "displayFolder": "Inventory"
+          },
+          {
+            "name": "Lead Time Share of Variance",
+            "expression": [
+              "VAR DemandTerm = [Avg Lead Time Days] * [Sigma Demand] ^ 2",
+              "VAR LeadTerm   = [Avg Daily Demand] ^ 2 * [SD Lead Time Days] ^ 2",
+              "RETURN",
+              "    DIVIDE ( LeadTerm, DemandTerm + LeadTerm )"
+            ],
+            "formatString": "0.0%",
+            "displayFolder": "Inventory"
+          },
+          {
+            "name": "Lapse Threshold Days",
+            "expression": [
+              "627"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "Retention"
+          },
+          {
+            "name": "Active Customers",
+            "expression": [
+              "CALCULATE ( DISTINCTCOUNT ( FactOrderItems[user_key] ),",
+              "    DATESINPERIOD ( DimDate[Date], MAX ( DimDate[Date] ), -[Lapse Threshold Days], DAY ) )"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "Retention"
+          },
+          {
+            "name": "Active Customers 30d Ago",
+            "expression": [
+              "CALCULATE ( DISTINCTCOUNT ( FactOrderItems[user_key] ),",
+              "    DATESINPERIOD ( DimDate[Date], MAX ( DimDate[Date] ) - 30, -[Lapse Threshold Days], DAY ) )"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "Retention"
+          },
+          {
+            "name": "Churned Customers (30d)",
+            "expression": [
+              "VAR EndDate   = MAX ( DimDate[Date] )",
+              "VAR Threshold = [Lapse Threshold Days]",
+              "VAR ActiveNow =",
+              "    CALCULATETABLE ( VALUES ( FactOrderItems[user_key] ),",
+              "        DATESINPERIOD ( DimDate[Date], EndDate, -Threshold, DAY ) )",
+              "VAR ActivePrior =",
+              "    CALCULATETABLE ( VALUES ( FactOrderItems[user_key] ),",
+              "        DATESINPERIOD ( DimDate[Date], EndDate - 30, -Threshold, DAY ) )",
+              "RETURN",
+              "    COUNTROWS ( EXCEPT ( ActivePrior, ActiveNow ) )"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "Retention"
+          },
+          {
+            "name": "Rolling 30-Day Churn Rate",
+            "expression": [
+              "DIVIDE ( [Churned Customers (30d)], [Active Customers 30d Ago] )"
+            ],
+            "formatString": "0.0%",
+            "displayFolder": "Retention"
+          },
+          {
+            "name": "Cohort Size",
+            "expression": [
+              "CALCULATE ( DISTINCTCOUNT ( FactOrderItems[user_key] ), REMOVEFILTERS ( DimDate ) )"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "Retention"
+          },
+          {
+            "name": "Cohort Retention %",
+            "expression": [
+              "DIVIDE ( DISTINCTCOUNT ( FactOrderItems[user_key] ), [Cohort Size] )"
+            ],
+            "formatString": "0.0%",
+            "displayFolder": "Retention"
+          },
+          {
+            "name": "Historical Margin",
+            "expression": [
+              "SUM ( FactCustomerSnap[historical_ltv_margin] )"
+            ],
+            "formatString": "\"$\"#,0",
+            "displayFolder": "Retention"
+          },
+          {
+            "name": "Predicted LTV 12m",
+            "expression": [
+              "SUM ( FactCustomerSnap[predicted_ltv_12m] )"
+            ],
+            "formatString": "\"$\"#,0",
+            "displayFolder": "Retention"
+          },
+          {
+            "name": "Avg Order Value",
+            "expression": [
+              "AVERAGE ( FactCustomerSnap[avg_order_value] )"
+            ],
+            "formatString": "\"$\"#,0.00",
+            "displayFolder": "Retention"
+          },
+          {
+            "name": "Value at Risk",
+            "expression": [
+              "CALCULATE ( [Historical Margin],",
+              "    KEEPFILTERS ( DimCustomer[rfm_segment] IN { \"At Risk - High Value\", \"Cannot Lose Them\" } ) )"
+            ],
+            "formatString": "\"$\"#,0",
+            "displayFolder": "Retention"
+          },
+          {
+            "name": "Forward Value at Risk",
+            "expression": [
+              "CALCULATE ( [Predicted LTV 12m],",
+              "    KEEPFILTERS ( DimCustomer[rfm_segment] IN { \"At Risk - High Value\", \"Cannot Lose Them\" } ) )"
+            ],
+            "formatString": "\"$\"#,0",
+            "displayFolder": "Retention"
+          },
+          {
+            "name": "Retention Gap",
+            "expression": [
+              "[Value at Risk] - [Forward Value at Risk]"
+            ],
+            "formatString": "\"$\"#,0",
+            "displayFolder": "Retention"
+          },
+          {
+            "name": "Assumed CAC",
+            "expression": [
+              "SELECTEDVALUE ( ParamCAC[CAC], 25 )"
+            ],
+            "formatString": "\"$\"#,0",
+            "displayFolder": "Retention"
+          },
+          {
+            "name": "LTV to CAC",
+            "expression": [
+              "DIVIDE ( DIVIDE ( [Predicted LTV 12m], [Customers] ), [Assumed CAC] )"
+            ],
+            "formatString": "#,0.00",
+            "displayFolder": "Retention"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "b55a16a0-396e-55cc-9714-1918ce13d828",
+        "fromTable": "FactSessions",
+        "fromColumn": "session_date_utc",
+        "toTable": "DimDate",
+        "toColumn": "Date",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "74fcb3ef-a041-50db-978b-feab47a2230e",
+        "fromTable": "FactOrderItems",
+        "fromColumn": "order_date_utc",
+        "toTable": "DimDate",
+        "toColumn": "Date",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "88eda8c1-64ea-5df9-835a-c70057fc3ad3",
+        "fromTable": "FactOrderItems",
+        "fromColumn": "shipped_date",
+        "toTable": "DimDate",
+        "toColumn": "Date",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": false
+      },
+      {
+        "name": "b2d30fac-2fb1-5af4-a8b6-745dfa716328",
+        "fromTable": "FactOrderItems",
+        "fromColumn": "delivered_date",
+        "toTable": "DimDate",
+        "toColumn": "Date",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": false
+      },
+      {
+        "name": "d615085b-46c0-55a4-b289-2f33555251cd",
+        "fromTable": "FactSessions",
+        "fromColumn": "user_key",
+        "toTable": "DimCustomer",
+        "toColumn": "user_key",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "e2954097-d591-5cd5-9bdf-7e24d2b1194b",
+        "fromTable": "FactOrderItems",
+        "fromColumn": "user_key",
+        "toTable": "DimCustomer",
+        "toColumn": "user_key",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "fbe92f11-10e2-5115-8eec-14ab3d5e446e",
+        "fromTable": "FactCustomerSnap",
+        "fromColumn": "user_key",
+        "toTable": "DimCustomer",
+        "toColumn": "user_key",
+        "crossFilteringBehavior": "oneDirection"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"FactSessions\", \"FactOrderItems\", \"FactCustomerSnap\", \"DimCustomer\", \"DimDate\", \"DimFunnelStage\", \"ParamServiceLevel\", \"ParamCAC\", \"_Measures\"]"
+      },
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      }
+    ]
+  }
+}

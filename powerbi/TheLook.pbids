@@ -1,0 +1,14 @@
+{
+  "version": "0.1",
+  "connections": [
+    {
+      "details": {
+        "protocol": "google-bigquery",
+        "address": {
+          "billingProject": "claude-code-kabir-6035"
+        }
+      },
+      "mode": "Import"
+    }
+  ]
+}

@@ -1,0 +1,289 @@
+// TheLook — DAX measure library
+// Paste into Tabular Editor (Advanced Scripting) or create manually.
+// 56 measures.
+
+
+// ==================================================================
+// Base
+// ==================================================================
+
+Sessions =
+    COUNTROWS ( FactSessions )
+    // format: #,0
+
+Units Shipped =
+    COUNTROWS ( FactOrderItems )
+    // format: #,0
+
+Gross Revenue =
+    SUM ( FactOrderItems[sale_price] )
+    // format: "$"#,0
+
+Net Revenue =
+    CALCULATE ( SUM ( FactOrderItems[sale_price] ), FactOrderItems[is_returned] = FALSE () )
+    // format: "$"#,0
+
+COGS =
+    CALCULATE ( SUM ( FactOrderItems[cost] ), FactOrderItems[is_returned] = FALSE () )
+    // format: "$"#,0
+
+Gross Margin =
+    [Net Revenue] - [COGS]
+    // format: "$"#,0
+
+Gross Margin % =
+    DIVIDE ( [Gross Margin], [Net Revenue] )
+    // format: 0.0%
+
+Customers =
+    DISTINCTCOUNT ( FactCustomerSnap[user_key] )
+    // format: #,0
+
+
+// ==================================================================
+// Funnel
+// ==================================================================
+
+Sessions Reached Product =
+    CALCULATE ( [Sessions], FactSessions[reached_product] = TRUE () )
+    // format: #,0
+
+Sessions Reached Cart =
+    CALCULATE ( [Sessions], FactSessions[reached_cart] = TRUE () )
+    // format: #,0
+
+Sessions Reached Purchase =
+    CALCULATE ( [Sessions], FactSessions[reached_purchase] = TRUE () )
+    // format: #,0
+
+Product to Cart Rate =
+    DIVIDE ( [Sessions Reached Cart], [Sessions Reached Product] )
+    // format: 0.0%
+
+Cart to Purchase Rate =
+    DIVIDE ( [Sessions Reached Purchase], [Sessions Reached Cart] )
+    // format: 0.0%
+
+Session Conversion Rate =
+    DIVIDE ( [Sessions Reached Purchase], [Sessions] )
+    // format: 0.0%
+
+Bounce Rate =
+    DIVIDE ( CALCULATE ( [Sessions], FactSessions[is_bounce] = TRUE () ), [Sessions] )
+    // format: 0.0%
+
+Explicit Cart Abandonment Rate =
+    DIVIDE ( CALCULATE ( [Sessions], FactSessions[abandoned_cart] = TRUE () ), [Sessions Reached Cart] )
+    // format: 0.0%
+
+Funnel Sessions =
+    SWITCH ( SELECTEDVALUE ( DimFunnelStage[StageOrder] ), 1, [Sessions Reached Product], 2, [Sessions Reached Cart], 3, [Sessions Reached Purchase], BLANK () )
+    // format: #,0
+
+Funnel Step Conversion =
+    SWITCH ( SELECTEDVALUE ( DimFunnelStage[StageOrder] ), 1, 1, 2, [Product to Cart Rate], 3, [Cart to Purchase Rate], BLANK () )
+    // format: 0.0%
+
+Funnel Drop-off Sessions =
+    VAR ThisStage = [Funnel Sessions]
+    VAR PriorStage =
+        SWITCH ( SELECTEDVALUE ( DimFunnelStage[StageOrder] ),
+            1, [Sessions], 2, [Sessions Reached Product], 3, [Sessions Reached Cart] )
+    RETURN
+        PriorStage - ThisStage
+    // format: #,0
+
+
+// ==================================================================
+// Supply Chain
+// ==================================================================
+
+Avg Fulfillment Hours =
+    AVERAGE ( FactOrderItems[fulfillment_hours] )
+    // format: #,0.00
+
+Avg Fulfillment Days =
+    DIVIDE ( [Avg Fulfillment Hours], 24 )
+    // format: #,0.00
+
+Avg Transit Hours =
+    AVERAGE ( FactOrderItems[transit_hours] )
+    // format: #,0.00
+
+Units Delivered =
+    CALCULATE ( [Units Shipped],
+        USERELATIONSHIP ( FactOrderItems[delivered_date], DimDate[Date] ),
+        NOT ISBLANK ( FactOrderItems[delivered_date] ) )
+    // format: #,0
+
+% Suboptimal Fulfillment =
+    DIVIDE ( CALCULATE ( [Units Shipped], FactOrderItems[is_suboptimal_fulfillment] = TRUE () ), [Units Shipped] )
+    // format: 0.0%
+
+Excess Freight Cost =
+    SUM ( FactOrderItems[excess_freight_cost_usd] )
+    // format: "$"#,0
+
+Avoidable Distance % =
+    DIVIDE ( SUM ( FactOrderItems[excess_distance_km] ), SUM ( FactOrderItems[actual_dc_km] ) )
+    // format: 0.0%
+
+Return Rate =
+    DIVIDE ( CALCULATE ( [Units Shipped], FactOrderItems[is_returned] = TRUE () ), [Units Shipped] )
+    // format: 0.0%
+
+Gross Margin % PM =
+    CALCULATE ( [Gross Margin %], DATEADD ( DimDate[Date], -1, MONTH ) )
+    // format: 0.0%
+
+Gross Margin % MoM (pp) =
+    VAR Curr = [Gross Margin %]
+    VAR Prev = [Gross Margin % PM]
+    RETURN
+        IF ( NOT ISBLANK ( Prev ), Curr - Prev )
+    // format: +0.0;-0.0;0.0" pp"
+
+
+// ==================================================================
+// Inventory
+// ==================================================================
+
+Service Level =
+    SELECTEDVALUE ( ParamServiceLevel[ServiceLevel], 0.95 )
+    // format: 0.0%
+
+Service Level z =
+    NORM.S.INV ( [Service Level] )
+    // format: #,0.00
+
+Avg Daily Demand =
+    VAR Days = DISTINCTCOUNT ( FactOrderItems[order_date_utc] )
+    RETURN
+        DIVIDE ( [Units Shipped], Days )
+    // format: #,0.00
+
+Sigma Demand =
+    VAR DailyTotals =
+        ADDCOLUMNS ( VALUES ( FactOrderItems[order_date_utc] ), "@Units", CALCULATE ( [Units Shipped] ) )
+    RETURN
+        STDEVX.P ( DailyTotals, [@Units] )
+    // format: #,0.00
+
+Avg Lead Time Days =
+    DIVIDE ( AVERAGE ( FactOrderItems[fulfillment_hours] ), 24 )
+    // format: #,0.00
+
+SD Lead Time Days =
+    DIVIDE ( STDEV.S ( FactOrderItems[fulfillment_hours] ), 24 )
+    // format: #,0.00
+
+Safety Stock Units =
+    VAR z      = [Service Level z]
+    VAR dbar   = [Avg Daily Demand]
+    VAR sigmaD = [Sigma Demand]
+    VAR Lbar   = [Avg Lead Time Days]
+    VAR sigmaL = [SD Lead Time Days]
+    RETURN
+        z * SQRT ( Lbar * sigmaD ^ 2 + dbar ^ 2 * sigmaL ^ 2 )
+    // format: #,0.00
+
+Safety Stock (Demand Only) =
+    [Service Level z] * SQRT ( [Avg Lead Time Days] * [Sigma Demand] ^ 2 )
+    // format: #,0.00
+
+Reorder Point Units =
+    [Avg Daily Demand] * [Avg Lead Time Days] + [Safety Stock Units]
+    // format: #,0.00
+
+Safety Stock Coverage Days =
+    DIVIDE ( [Safety Stock Units], [Avg Daily Demand] )
+    // format: #,0.00
+
+Safety Stock Working Capital =
+    [Safety Stock Units] * AVERAGE ( FactOrderItems[cost] )
+    // format: "$"#,0
+
+Lead Time Share of Variance =
+    VAR DemandTerm = [Avg Lead Time Days] * [Sigma Demand] ^ 2
+    VAR LeadTerm   = [Avg Daily Demand] ^ 2 * [SD Lead Time Days] ^ 2
+    RETURN
+        DIVIDE ( LeadTerm, DemandTerm + LeadTerm )
+    // format: 0.0%
+
+
+// ==================================================================
+// Retention
+// ==================================================================
+
+Lapse Threshold Days =
+    627
+    // format: #,0
+
+Active Customers =
+    CALCULATE ( DISTINCTCOUNT ( FactOrderItems[user_key] ),
+        DATESINPERIOD ( DimDate[Date], MAX ( DimDate[Date] ), -[Lapse Threshold Days], DAY ) )
+    // format: #,0
+
+Active Customers 30d Ago =
+    CALCULATE ( DISTINCTCOUNT ( FactOrderItems[user_key] ),
+        DATESINPERIOD ( DimDate[Date], MAX ( DimDate[Date] ) - 30, -[Lapse Threshold Days], DAY ) )
+    // format: #,0
+
+Churned Customers (30d) =
+    VAR EndDate   = MAX ( DimDate[Date] )
+    VAR Threshold = [Lapse Threshold Days]
+    VAR ActiveNow =
+        CALCULATETABLE ( VALUES ( FactOrderItems[user_key] ),
+            DATESINPERIOD ( DimDate[Date], EndDate, -Threshold, DAY ) )
+    VAR ActivePrior =
+        CALCULATETABLE ( VALUES ( FactOrderItems[user_key] ),
+            DATESINPERIOD ( DimDate[Date], EndDate - 30, -Threshold, DAY ) )
+    RETURN
+        COUNTROWS ( EXCEPT ( ActivePrior, ActiveNow ) )
+    // format: #,0
+
+Rolling 30-Day Churn Rate =
+    DIVIDE ( [Churned Customers (30d)], [Active Customers 30d Ago] )
+    // format: 0.0%
+
+Cohort Size =
+    CALCULATE ( DISTINCTCOUNT ( FactOrderItems[user_key] ), REMOVEFILTERS ( DimDate ) )
+    // format: #,0
+
+Cohort Retention % =
+    DIVIDE ( DISTINCTCOUNT ( FactOrderItems[user_key] ), [Cohort Size] )
+    // format: 0.0%
+
+Historical Margin =
+    SUM ( FactCustomerSnap[historical_ltv_margin] )
+    // format: "$"#,0
+
+Predicted LTV 12m =
+    SUM ( FactCustomerSnap[predicted_ltv_12m] )
+    // format: "$"#,0
+
+Avg Order Value =
+    AVERAGE ( FactCustomerSnap[avg_order_value] )
+    // format: "$"#,0.00
+
+Value at Risk =
+    CALCULATE ( [Historical Margin],
+        KEEPFILTERS ( DimCustomer[rfm_segment] IN { "At Risk - High Value", "Cannot Lose Them" } ) )
+    // format: "$"#,0
+
+Forward Value at Risk =
+    CALCULATE ( [Predicted LTV 12m],
+        KEEPFILTERS ( DimCustomer[rfm_segment] IN { "At Risk - High Value", "Cannot Lose Them" } ) )
+    // format: "$"#,0
+
+Retention Gap =
+    [Value at Risk] - [Forward Value at Risk]
+    // format: "$"#,0
+
+Assumed CAC =
+    SELECTEDVALUE ( ParamCAC[CAC], 25 )
+    // format: "$"#,0
+
+LTV to CAC =
+    DIVIDE ( DIVIDE ( [Predicted LTV 12m], [Customers] ), [Assumed CAC] )
+    // format: #,0.00

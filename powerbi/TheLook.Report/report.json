@@ -1,0 +1,381 @@
+{
+  "id": 0,
+  "resourcePackages": [],
+  "sections": [
+    {
+      "id": 0,
+      "name": "ReportSectionFunnel",
+      "displayName": "Web Funnel",
+      "filters": "[]",
+      "ordinal": 0,
+      "visualContainers": [
+        {
+          "x": 12.0,
+          "y": 12.0,
+          "z": 0.0,
+          "width": 300.0,
+          "height": 100.0,
+          "config": "{\"name\": \"v001\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 12, \"y\": 12, \"z\": 0, \"width\": 300, \"height\": 100}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Sessions\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Sessions\"}, \"Name\": \"_Measures.Sessions\", \"NativeReferenceName\": \"Sessions\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}, \"vcObjects\": {\"title\": {\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Sessions'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 324.0,
+          "y": 12.0,
+          "z": 0.0,
+          "width": 300.0,
+          "height": 100.0,
+          "config": "{\"name\": \"v002\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 324, \"y\": 12, \"z\": 0, \"width\": 300, \"height\": 100}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Session Conversion Rate\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Session Conversion Rate\"}, \"Name\": \"_Measures.Session Conversion Rate\", \"NativeReferenceName\": \"Session Conversion Rate\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}, \"vcObjects\": {\"title\": {\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Session conversion rate'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 636.0,
+          "y": 12.0,
+          "z": 0.0,
+          "width": 300.0,
+          "height": 100.0,
+          "config": "{\"name\": \"v003\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 636, \"y\": 12, \"z\": 0, \"width\": 300, \"height\": 100}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Product to Cart Rate\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Product to Cart Rate\"}, \"Name\": \"_Measures.Product to Cart Rate\", \"NativeReferenceName\": \"Product to Cart Rate\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}, \"vcObjects\": {\"title\": {\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Product to cart'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 948.0,
+          "y": 12.0,
+          "z": 0.0,
+          "width": 320.0,
+          "height": 100.0,
+          "config": "{\"name\": \"v004\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 948, \"y\": 12, \"z\": 0, \"width\": 320, \"height\": 100}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Bounce Rate\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Bounce Rate\"}, \"Name\": \"_Measures.Bounce Rate\", \"NativeReferenceName\": \"Bounce Rate\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}, \"vcObjects\": {\"title\": {\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Bounce rate'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 12.0,
+          "y": 124.0,
+          "z": 0.0,
+          "width": 620.0,
+          "height": 220.0,
+          "config": "{\"name\": \"v005\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 12, \"y\": 124, \"z\": 0, \"width\": 620, \"height\": 220}}], \"singleVisual\": {\"visualType\": \"barChart\", \"projections\": {\"Category\": [{\"queryRef\": \"DimFunnelStage.StageName\"}], \"Y\": [{\"queryRef\": \"_Measures.Funnel Sessions\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"dfs\", \"Entity\": \"DimFunnelStage\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"dfs\"}}, \"Property\": \"StageName\"}, \"Name\": \"DimFunnelStage.StageName\", \"NativeReferenceName\": \"StageName\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Funnel Sessions\"}, \"Name\": \"_Measures.Funnel Sessions\", \"NativeReferenceName\": \"Funnel Sessions\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}, \"vcObjects\": {\"title\": {\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Conversion ladder (Product to Cart to Purchase)'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 644.0,
+          "y": 124.0,
+          "z": 0.0,
+          "width": 624.0,
+          "height": 220.0,
+          "config": "{\"name\": \"v006\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 644, \"y\": 124, \"z\": 0, \"width\": 624, \"height\": 220}}], \"singleVisual\": {\"visualType\": \"barChart\", \"projections\": {\"Category\": [{\"queryRef\": \"FactSessions.session_traffic_source\"}], \"Y\": [{\"queryRef\": \"_Measures.Session Conversion Rate\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"fs\", \"Entity\": \"FactSessions\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"fs\"}}, \"Property\": \"session_traffic_source\"}, \"Name\": \"FactSessions.session_traffic_source\", \"NativeReferenceName\": \"session_traffic_source\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Session Conversion Rate\"}, \"Name\": \"_Measures.Session Conversion Rate\", \"NativeReferenceName\": \"Session Conversion Rate\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Session Conversion Rate\"}}}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}, \"vcObjects\": {\"title\": {\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Session conversion rate by traffic source'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 12.0,
+          "y": 356.0,
+          "z": 0.0,
+          "width": 400.0,
+          "height": 220.0,
+          "config": "{\"name\": \"v007\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 12, \"y\": 356, \"z\": 0, \"width\": 400, \"height\": 220}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"FactSessions.drop_off_step\"}], \"Y\": [{\"queryRef\": \"_Measures.Sessions\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"fs\", \"Entity\": \"FactSessions\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"fs\"}}, \"Property\": \"drop_off_step\"}, \"Name\": \"FactSessions.drop_off_step\", \"NativeReferenceName\": \"drop_off_step\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Sessions\"}, \"Name\": \"_Measures.Sessions\", \"NativeReferenceName\": \"Sessions\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Sessions\"}}}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}, \"vcObjects\": {\"title\": {\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Sessions by drop-off step'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 424.0,
+          "y": 356.0,
+          "z": 0.0,
+          "width": 420.0,
+          "height": 220.0,
+          "config": "{\"name\": \"v008\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 424, \"y\": 356, \"z\": 0, \"width\": 420, \"height\": 220}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"FactSessions.path_signature\"}], \"Y\": [{\"queryRef\": \"_Measures.Sessions\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"fs\", \"Entity\": \"FactSessions\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"fs\"}}, \"Property\": \"path_signature\"}, \"Name\": \"FactSessions.path_signature\", \"NativeReferenceName\": \"path_signature\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Sessions\"}, \"Name\": \"_Measures.Sessions\", \"NativeReferenceName\": \"Sessions\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Sessions\"}}}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}, \"vcObjects\": {\"title\": {\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Path archetypes'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 856.0,
+          "y": 356.0,
+          "z": 0.0,
+          "width": 412.0,
+          "height": 220.0,
+          "config": "{\"name\": \"v009\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 856, \"y\": 356, \"z\": 0, \"width\": 412, \"height\": 220}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"DimDate.YearMonth\"}], \"Y\": [{\"queryRef\": \"_Measures.Sessions\"}, {\"queryRef\": \"_Measures.Sessions Reached Purchase\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"dd\", \"Entity\": \"DimDate\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"dd\"}}, \"Property\": \"YearMonth\"}, \"Name\": \"DimDate.YearMonth\", \"NativeReferenceName\": \"YearMonth\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Sessions\"}, \"Name\": \"_Measures.Sessions\", \"NativeReferenceName\": \"Sessions\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Sessions Reached Purchase\"}, \"Name\": \"_Measures.Sessions Reached Purchase\", \"NativeReferenceName\": \"Sessions Reached Purchase\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}, \"vcObjects\": {\"title\": {\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Sessions and conversions over time'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 12.0,
+          "y": 588.0,
+          "z": 0.0,
+          "width": 300.0,
+          "height": 120.0,
+          "config": "{\"name\": \"v010\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 12, \"y\": 588, \"z\": 0, \"width\": 300, \"height\": 120}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"FactSessions.session_traffic_source\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"fs\", \"Entity\": \"FactSessions\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"fs\"}}, \"Property\": \"session_traffic_source\"}, \"Name\": \"FactSessions.session_traffic_source\", \"NativeReferenceName\": \"session_traffic_source\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}, \"vcObjects\": {\"title\": {\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Traffic source'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 324.0,
+          "y": 588.0,
+          "z": 0.0,
+          "width": 300.0,
+          "height": 120.0,
+          "config": "{\"name\": \"v011\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 324, \"y\": 588, \"z\": 0, \"width\": 300, \"height\": 120}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"DimDate.Year\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"dd\", \"Entity\": \"DimDate\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"dd\"}}, \"Property\": \"Year\"}, \"Name\": \"DimDate.Year\", \"NativeReferenceName\": \"Year\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}, \"vcObjects\": {\"title\": {\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Year'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 636.0,
+          "y": 588.0,
+          "z": 0.0,
+          "width": 632.0,
+          "height": 120.0,
+          "config": "{\"name\": \"t012\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 636, \"y\": 588, \"z\": 0, \"width\": 632, \"height\": 120}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Channels are statistically indistinguishable: omnibus chi-square p = 0.345, and every Bonferroni-corrected pairwise comparison against Organic returns p = 1.000. Allocate spend on cost-per-session and reachable volume, not on conversion rate. Note there is deliberately no Homepage rung: path analysis found 'home' in only 12.91% of sessions and 'product' in 100%, so a Homepage-first funnel would fabricate an 87% step-one drop-off.\", \"textStyle\": {\"fontSize\": \"10pt\", \"fontWeight\": \"normal\"}}]}]}}]}, \"vcObjects\": {\"title\": {\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}}}}",
+          "filters": "[]"
+        }
+      ],
+      "config": "{\"visibility\": 0}",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "id": 1,
+      "name": "ReportSectionSupplyChain",
+      "displayName": "Supply Chain Health",
+      "filters": "[]",
+      "ordinal": 1,
+      "visualContainers": [
+        {
+          "x": 12.0,
+          "y": 12.0,
+          "z": 0.0,
+          "width": 300.0,
+          "height": 100.0,
+          "config": "{\"name\": \"v013\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 12, \"y\": 12, \"z\": 0, \"width\": 300, \"height\": 100}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Units Shipped\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Units Shipped\"}, \"Name\": \"_Measures.Units Shipped\", \"NativeReferenceName\": \"Units Shipped\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}, \"vcObjects\": {\"title\": {\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Units shipped'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 324.0,
+          "y": 12.0,
+          "z": 0.0,
+          "width": 300.0,
+          "height": 100.0,
+          "config": "{\"name\": \"v014\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 324, \"y\": 12, \"z\": 0, \"width\": 300, \"height\": 100}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Avg Fulfillment Hours\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Avg Fulfillment Hours\"}, \"Name\": \"_Measures.Avg Fulfillment Hours\", \"NativeReferenceName\": \"Avg Fulfillment Hours\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}, \"vcObjects\": {\"title\": {\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Avg fulfillment (hours)'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 636.0,
+          "y": 12.0,
+          "z": 0.0,
+          "width": 300.0,
+          "height": 100.0,
+          "config": "{\"name\": \"v015\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 636, \"y\": 12, \"z\": 0, \"width\": 300, \"height\": 100}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.% Suboptimal Fulfillment\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"% Suboptimal Fulfillment\"}, \"Name\": \"_Measures.% Suboptimal Fulfillment\", \"NativeReferenceName\": \"% Suboptimal Fulfillment\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}, \"vcObjects\": {\"title\": {\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'% suboptimal fulfillment'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 948.0,
+          "y": 12.0,
+          "z": 0.0,
+          "width": 320.0,
+          "height": 100.0,
+          "config": "{\"name\": \"v016\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 948, \"y\": 12, \"z\": 0, \"width\": 320, \"height\": 100}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Excess Freight Cost\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Excess Freight Cost\"}, \"Name\": \"_Measures.Excess Freight Cost\", \"NativeReferenceName\": \"Excess Freight Cost\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}, \"vcObjects\": {\"title\": {\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Avoidable freight cost'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 12.0,
+          "y": 124.0,
+          "z": 0.0,
+          "width": 620.0,
+          "height": 210.0,
+          "config": "{\"name\": \"v017\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 12, \"y\": 124, \"z\": 0, \"width\": 620, \"height\": 210}}], \"singleVisual\": {\"visualType\": \"barChart\", \"projections\": {\"Category\": [{\"queryRef\": \"FactOrderItems.fulfilling_dc_name\"}], \"Y\": [{\"queryRef\": \"_Measures.Excess Freight Cost\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"foi\", \"Entity\": \"FactOrderItems\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"foi\"}}, \"Property\": \"fulfilling_dc_name\"}, \"Name\": \"FactOrderItems.fulfilling_dc_name\", \"NativeReferenceName\": \"fulfilling_dc_name\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Excess Freight Cost\"}, \"Name\": \"_Measures.Excess Freight Cost\", \"NativeReferenceName\": \"Excess Freight Cost\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Excess Freight Cost\"}}}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}, \"vcObjects\": {\"title\": {\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Avoidable freight cost by distribution centre'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 644.0,
+          "y": 124.0,
+          "z": 0.0,
+          "width": 624.0,
+          "height": 210.0,
+          "config": "{\"name\": \"v018\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 644, \"y\": 124, \"z\": 0, \"width\": 624, \"height\": 210}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"FactOrderItems.is_domestic_us\"}], \"Y\": [{\"queryRef\": \"_Measures.Avoidable Distance %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"foi\", \"Entity\": \"FactOrderItems\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"foi\"}}, \"Property\": \"is_domestic_us\"}, \"Name\": \"FactOrderItems.is_domestic_us\", \"NativeReferenceName\": \"is_domestic_us\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Avoidable Distance %\"}, \"Name\": \"_Measures.Avoidable Distance %\", \"NativeReferenceName\": \"Avoidable Distance %\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}, \"vcObjects\": {\"title\": {\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Avoidable distance %: US domestic vs international'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 12.0,
+          "y": 346.0,
+          "z": 0.0,
+          "width": 620.0,
+          "height": 230.0,
+          "config": "{\"name\": \"v019\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 12, \"y\": 346, \"z\": 0, \"width\": 620, \"height\": 230}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"FactOrderItems.product_category\"}, {\"queryRef\": \"_Measures.Units Shipped\"}, {\"queryRef\": \"_Measures.Net Revenue\"}, {\"queryRef\": \"_Measures.Gross Margin %\"}, {\"queryRef\": \"_Measures.Excess Freight Cost\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"foi\", \"Entity\": \"FactOrderItems\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"foi\"}}, \"Property\": \"product_category\"}, \"Name\": \"FactOrderItems.product_category\", \"NativeReferenceName\": \"product_category\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Units Shipped\"}, \"Name\": \"_Measures.Units Shipped\", \"NativeReferenceName\": \"Units Shipped\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Net Revenue\"}, \"Name\": \"_Measures.Net Revenue\", \"NativeReferenceName\": \"Net Revenue\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Gross Margin %\"}, \"Name\": \"_Measures.Gross Margin %\", \"NativeReferenceName\": \"Gross Margin %\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Excess Freight Cost\"}, \"Name\": \"_Measures.Excess Freight Cost\", \"NativeReferenceName\": \"Excess Freight Cost\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Units Shipped\"}}}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}, \"vcObjects\": {\"title\": {\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Category performance'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 644.0,
+          "y": 346.0,
+          "z": 0.0,
+          "width": 624.0,
+          "height": 230.0,
+          "config": "{\"name\": \"v020\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 644, \"y\": 346, \"z\": 0, \"width\": 624, \"height\": 230}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"DimDate.YearMonth\"}], \"Y\": [{\"queryRef\": \"_Measures.Units Shipped\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"dd\", \"Entity\": \"DimDate\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"dd\"}}, \"Property\": \"YearMonth\"}, \"Name\": \"DimDate.YearMonth\", \"NativeReferenceName\": \"YearMonth\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Units Shipped\"}, \"Name\": \"_Measures.Units Shipped\", \"NativeReferenceName\": \"Units Shipped\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}, \"vcObjects\": {\"title\": {\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Units shipped and gross margin % by month'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 12.0,
+          "y": 588.0,
+          "z": 0.0,
+          "width": 240.0,
+          "height": 120.0,
+          "config": "{\"name\": \"v021\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 12, \"y\": 588, \"z\": 0, \"width\": 240, \"height\": 120}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"ParamServiceLevel.ServiceLevel\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"psl\", \"Entity\": \"ParamServiceLevel\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"psl\"}}, \"Property\": \"ServiceLevel\"}, \"Name\": \"ParamServiceLevel.ServiceLevel\", \"NativeReferenceName\": \"ServiceLevel\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}, \"vcObjects\": {\"title\": {\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Service level (what-if)'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 264.0,
+          "y": 588.0,
+          "z": 0.0,
+          "width": 200.0,
+          "height": 120.0,
+          "config": "{\"name\": \"v022\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 264, \"y\": 588, \"z\": 0, \"width\": 200, \"height\": 120}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Safety Stock Units\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Safety Stock Units\"}, \"Name\": \"_Measures.Safety Stock Units\", \"NativeReferenceName\": \"Safety Stock Units\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}, \"vcObjects\": {\"title\": {\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Safety stock (units)'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 476.0,
+          "y": 588.0,
+          "z": 0.0,
+          "width": 200.0,
+          "height": 120.0,
+          "config": "{\"name\": \"v023\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 476, \"y\": 588, \"z\": 0, \"width\": 200, \"height\": 120}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Safety Stock Coverage Days\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Safety Stock Coverage Days\"}, \"Name\": \"_Measures.Safety Stock Coverage Days\", \"NativeReferenceName\": \"Safety Stock Coverage Days\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}, \"vcObjects\": {\"title\": {\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Days of cover'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 688.0,
+          "y": 588.0,
+          "z": 0.0,
+          "width": 200.0,
+          "height": 120.0,
+          "config": "{\"name\": \"v024\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 688, \"y\": 588, \"z\": 0, \"width\": 200, \"height\": 120}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Lead Time Share of Variance\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Lead Time Share of Variance\"}, \"Name\": \"_Measures.Lead Time Share of Variance\", \"NativeReferenceName\": \"Lead Time Share of Variance\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}, \"vcObjects\": {\"title\": {\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Lead-time share of variance'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 900.0,
+          "y": 588.0,
+          "z": 0.0,
+          "width": 368.0,
+          "height": 120.0,
+          "config": "{\"name\": \"t025\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 900, \"y\": 588, \"z\": 0, \"width\": 368, \"height\": 120}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"WARNING: 81-94% of safety-stock variance comes from lead-time variability, which is a synthetic discrete-uniform draw over 0-71h in this dataset (Phase 2). Use 'Safety Stock (Demand Only)' as the defensible floor. No DC league table is shown: Welch p = 0.616 means lead times carry no distribution-centre effect to rank.\", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"normal\"}}]}]}}]}, \"vcObjects\": {\"title\": {\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}}}}",
+          "filters": "[]"
+        }
+      ],
+      "config": "{\"visibility\": 0}",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "id": 2,
+      "name": "ReportSectionRetention",
+      "displayName": "Customer Retention",
+      "filters": "[]",
+      "ordinal": 2,
+      "visualContainers": [
+        {
+          "x": 12.0,
+          "y": 12.0,
+          "z": 0.0,
+          "width": 300.0,
+          "height": 100.0,
+          "config": "{\"name\": \"v026\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 12, \"y\": 12, \"z\": 0, \"width\": 300, \"height\": 100}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Customers\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Customers\"}, \"Name\": \"_Measures.Customers\", \"NativeReferenceName\": \"Customers\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}, \"vcObjects\": {\"title\": {\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Customers'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 324.0,
+          "y": 12.0,
+          "z": 0.0,
+          "width": 300.0,
+          "height": 100.0,
+          "config": "{\"name\": \"v027\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 324, \"y\": 12, \"z\": 0, \"width\": 300, \"height\": 100}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Retention Gap\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Retention Gap\"}, \"Name\": \"_Measures.Retention Gap\", \"NativeReferenceName\": \"Retention Gap\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}, \"vcObjects\": {\"title\": {\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Retention gap'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 636.0,
+          "y": 12.0,
+          "z": 0.0,
+          "width": 300.0,
+          "height": 100.0,
+          "config": "{\"name\": \"v028\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 636, \"y\": 12, \"z\": 0, \"width\": 300, \"height\": 100}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Value at Risk\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Value at Risk\"}, \"Name\": \"_Measures.Value at Risk\", \"NativeReferenceName\": \"Value at Risk\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}, \"vcObjects\": {\"title\": {\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Historical margin at risk'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 948.0,
+          "y": 12.0,
+          "z": 0.0,
+          "width": 320.0,
+          "height": 100.0,
+          "config": "{\"name\": \"v029\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 948, \"y\": 12, \"z\": 0, \"width\": 320, \"height\": 100}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Rolling 30-Day Churn Rate\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Rolling 30-Day Churn Rate\"}, \"Name\": \"_Measures.Rolling 30-Day Churn Rate\", \"NativeReferenceName\": \"Rolling 30-Day Churn Rate\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}, \"vcObjects\": {\"title\": {\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Rolling 30-day churn'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 12.0,
+          "y": 124.0,
+          "z": 0.0,
+          "width": 620.0,
+          "height": 240.0,
+          "config": "{\"name\": \"v030\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 12, \"y\": 124, \"z\": 0, \"width\": 620, \"height\": 240}}], \"singleVisual\": {\"visualType\": \"barChart\", \"projections\": {\"Category\": [{\"queryRef\": \"DimCustomer.rfm_segment\"}], \"Y\": [{\"queryRef\": \"_Measures.Historical Margin\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"dc\", \"Entity\": \"DimCustomer\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"dc\"}}, \"Property\": \"rfm_segment\"}, \"Name\": \"DimCustomer.rfm_segment\", \"NativeReferenceName\": \"rfm_segment\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Historical Margin\"}, \"Name\": \"_Measures.Historical Margin\", \"NativeReferenceName\": \"Historical Margin\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Historical Margin\"}}}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}, \"vcObjects\": {\"title\": {\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Historical margin by RFM segment'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 644.0,
+          "y": 124.0,
+          "z": 0.0,
+          "width": 624.0,
+          "height": 240.0,
+          "config": "{\"name\": \"v031\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 644, \"y\": 124, \"z\": 0, \"width\": 624, \"height\": 240}}], \"singleVisual\": {\"visualType\": \"barChart\", \"projections\": {\"Category\": [{\"queryRef\": \"DimCustomer.rfm_segment\"}], \"Y\": [{\"queryRef\": \"_Measures.Predicted LTV 12m\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"dc\", \"Entity\": \"DimCustomer\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"dc\"}}, \"Property\": \"rfm_segment\"}, \"Name\": \"DimCustomer.rfm_segment\", \"NativeReferenceName\": \"rfm_segment\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Predicted LTV 12m\"}, \"Name\": \"_Measures.Predicted LTV 12m\", \"NativeReferenceName\": \"Predicted LTV 12m\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Predicted LTV 12m\"}}}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}, \"vcObjects\": {\"title\": {\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Forward 12-month LTV by RFM segment'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 12.0,
+          "y": 376.0,
+          "z": 0.0,
+          "width": 620.0,
+          "height": 200.0,
+          "config": "{\"name\": \"v032\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 12, \"y\": 376, \"z\": 0, \"width\": 620, \"height\": 200}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"DimCustomer.rfm_segment\"}, {\"queryRef\": \"_Measures.Customers\"}, {\"queryRef\": \"_Measures.Historical Margin\"}, {\"queryRef\": \"_Measures.Predicted LTV 12m\"}, {\"queryRef\": \"_Measures.Avg Order Value\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"dc\", \"Entity\": \"DimCustomer\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"dc\"}}, \"Property\": \"rfm_segment\"}, \"Name\": \"DimCustomer.rfm_segment\", \"NativeReferenceName\": \"rfm_segment\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Customers\"}, \"Name\": \"_Measures.Customers\", \"NativeReferenceName\": \"Customers\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Historical Margin\"}, \"Name\": \"_Measures.Historical Margin\", \"NativeReferenceName\": \"Historical Margin\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Predicted LTV 12m\"}, \"Name\": \"_Measures.Predicted LTV 12m\", \"NativeReferenceName\": \"Predicted LTV 12m\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Avg Order Value\"}, \"Name\": \"_Measures.Avg Order Value\", \"NativeReferenceName\": \"Avg Order Value\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Historical Margin\"}}}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}, \"vcObjects\": {\"title\": {\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Segment detail'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 644.0,
+          "y": 376.0,
+          "z": 0.0,
+          "width": 624.0,
+          "height": 200.0,
+          "config": "{\"name\": \"v033\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 644, \"y\": 376, \"z\": 0, \"width\": 624, \"height\": 200}}], \"singleVisual\": {\"visualType\": \"matrix\", \"projections\": {\"Rows\": [{\"queryRef\": \"FactCustomerSnap.r_quintile\"}], \"Columns\": [{\"queryRef\": \"FactCustomerSnap.m_quintile\"}], \"Values\": [{\"queryRef\": \"_Measures.Customers\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"fcs\", \"Entity\": \"FactCustomerSnap\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"fcs\"}}, \"Property\": \"r_quintile\"}, \"Name\": \"FactCustomerSnap.r_quintile\", \"NativeReferenceName\": \"r_quintile\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"fcs\"}}, \"Property\": \"m_quintile\"}, \"Name\": \"FactCustomerSnap.m_quintile\", \"NativeReferenceName\": \"m_quintile\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Customers\"}, \"Name\": \"_Measures.Customers\", \"NativeReferenceName\": \"Customers\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}, \"vcObjects\": {\"title\": {\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'RFM matrix: recency quintile x customers'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 12.0,
+          "y": 588.0,
+          "z": 0.0,
+          "width": 260.0,
+          "height": 120.0,
+          "config": "{\"name\": \"v034\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 12, \"y\": 588, \"z\": 0, \"width\": 260, \"height\": 120}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"DimCustomer.acquisition_source\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"dc\", \"Entity\": \"DimCustomer\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"dc\"}}, \"Property\": \"acquisition_source\"}, \"Name\": \"DimCustomer.acquisition_source\", \"NativeReferenceName\": \"acquisition_source\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}, \"vcObjects\": {\"title\": {\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Acquisition source'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 284.0,
+          "y": 588.0,
+          "z": 0.0,
+          "width": 220.0,
+          "height": 120.0,
+          "config": "{\"name\": \"v035\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 284, \"y\": 588, \"z\": 0, \"width\": 220, \"height\": 120}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"ParamCAC.CAC\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"pcac\", \"Entity\": \"ParamCAC\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"pcac\"}}, \"Property\": \"CAC\"}, \"Name\": \"ParamCAC.CAC\", \"NativeReferenceName\": \"CAC\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}, \"vcObjects\": {\"title\": {\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Assumed CAC (what-if)'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 516.0,
+          "y": 588.0,
+          "z": 0.0,
+          "width": 200.0,
+          "height": 120.0,
+          "config": "{\"name\": \"v036\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 516, \"y\": 588, \"z\": 0, \"width\": 200, \"height\": 120}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.LTV to CAC\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"LTV to CAC\"}, \"Name\": \"_Measures.LTV to CAC\", \"NativeReferenceName\": \"LTV to CAC\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {}, \"vcObjects\": {\"title\": {\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'LTV : CAC'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 728.0,
+          "y": 588.0,
+          "z": 0.0,
+          "width": 540.0,
+          "height": 120.0,
+          "config": "{\"name\": \"t037\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 728, \"y\": 588, \"z\": 0, \"width\": 540, \"height\": 120}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Lapse threshold is 627 days, derived from the p80 of the observed inter-purchase gap distribution, not the textbook 180. 20,105 registered users have never purchased and are retained on-canvas as the activation pool. Value measures read from a snapshot taken at the pinned analysis date and therefore do not respond to the date slicer by design. LTV:CAC uses an ASSUMED CAC - the dataset carries no marketing spend.\", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"normal\"}}]}]}}]}, \"vcObjects\": {\"title\": {\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}}}}",
+          "filters": "[]"
+        }
+      ],
+      "config": "{\"visibility\": 0}",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720
+    }
+  ],
+  "config": "{\"version\": \"5.43\", \"themeCollection\": {}, \"activeSectionIndex\": 0, \"defaultDrillFilterOtherVisuals\": true, \"settings\": {\"useStylableVisualContainerHeader\": true}}",
+  "layoutOptimization": 0,
+  "publicCustomVisuals": []
+}

@@ -1,0 +1,23 @@
+# Cached query results (regenerate with: python src/bq_client.py --refresh)
+data/cache/
+*.parquet
+
+# Credentials — this project uses Application Default Credentials only.
+# No key file should ever exist here; this is a belt-and-braces guard.
+*.json.key
+service-account*.json
+application_default_credentials.json
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,169 @@
+{
+  "service_level": 0.95,
+  "freight_and_cost_assumptions": {
+    "primary_service_level": 0.95,
+    "service_levels": [
+      0.9,
+      0.95,
+      0.99
+    ],
+    "freight_cost_per_km_usd": 0.012,
+    "holding_cost_rate_annual": 0.25,
+    "order_placement_cost_usd": 150.0
+  },
+  "policies": [
+    {
+      "category": "Intimates",
+      "inputs": {
+        "mean_daily_demand_units": 28.599316073661193,
+        "sigma_demand_units_per_day": 4.8866024931250305,
+        "mean_lead_time_days": 1.486904213677185,
+        "sd_lead_time_days": 0.8589397247544412,
+        "service_level": 0.95,
+        "z": 1.6448536269514722,
+        "avg_unit_cost_usd": 17.76084139785899
+      },
+      "variance_decomposition": {
+        "demand_term": 35.50561312720386,
+        "lead_time_term": 603.4435816831201,
+        "demand_share_pct": 5.556875791625956,
+        "lead_time_share_pct": 94.44312420837404,
+        "caveat": "The lead-time term rests on fulfillment_hours, which Phase 2 showed to be a synthetic discrete-uniform draw over 0-71h. That term is NON-INFERENTIAL: the arithmetic is correct and the method transfers, but its magnitude reflects the data generator, not a real supplier. Only the demand term rests on observed behaviour."
+      },
+      "policy": {
+        "safety_stock_units": 41.577696082378196,
+        "safety_stock_demand_only_units": 9.80112132258093,
+        "safety_stock_demand_only_working_capital_usd": 174.07616133153383,
+        "reorder_point_units": 84.10213966059067,
+        "cycle_stock_units": 42.52444357821248,
+        "eoq_units": 839.8140014481364,
+        "annual_demand_units": 10438.750366886336,
+        "safety_stock_working_capital_usd": 738.4548658075022,
+        "days_of_cover": 1.4538003627530647
+      },
+      "service_level_sensitivity": [
+        {
+          "service_level": 0.9,
+          "z": 1.2815515655446004,
+          "safety_stock_units": 32.394348428962914,
+          "working_capital_usd": 575.3508846337928
+        },
+        {
+          "service_level": 0.95,
+          "z": 1.6448536269514722,
+          "safety_stock_units": 41.577696082378196,
+          "working_capital_usd": 738.4548658075022
+        },
+        {
+          "service_level": 0.99,
+          "z": 2.3263478740408408,
+          "safety_stock_units": 58.80412901421674,
+          "working_capital_usd": 1044.4108089607416
+        }
+      ]
+    },
+    {
+      "category": "Jeans",
+      "inputs": {
+        "mean_daily_demand_units": 21.98245223607922,
+        "sigma_demand_units_per_day": 7.5084510964935225,
+        "mean_lead_time_days": 1.4831398900427695,
+        "sd_lead_time_days": 0.8630212222986438,
+        "service_level": 0.95,
+        "z": 1.6448536269514722,
+        "avg_unit_cost_usd": 52.300973382895776
+      },
+      "variance_decomposition": {
+        "demand_term": 83.6147371171494,
+        "lead_time_term": 359.9110887022205,
+        "demand_share_pct": 18.852281479365825,
+        "lead_time_share_pct": 81.14771852063417,
+        "caveat": "The lead-time term rests on fulfillment_hours, which Phase 2 showed to be a synthetic discrete-uniform draw over 0-71h. That term is NON-INFERENTIAL: the arithmetic is correct and the method transfers, but its magnitude reflects the data generator, not a real supplier. Only the demand term rests on observed behaviour."
+      },
+      "policy": {
+        "safety_stock_units": 34.64070430530907,
+        "safety_stock_demand_only_units": 15.04072154762571,
+        "safety_stock_demand_only_working_capital_usd": 786.6443773219193,
+        "reorder_point_units": 67.24375609759804,
+        "cycle_stock_units": 32.603051792288966,
+        "eoq_units": 429.06218345102997,
+        "annual_demand_units": 8023.595066168915,
+        "safety_stock_working_capital_usd": 1811.742553836733,
+        "days_of_cover": 1.5758343943290456
+      },
+      "service_level_sensitivity": [
+        {
+          "service_level": 0.9,
+          "z": 1.2815515655446004,
+          "safety_stock_units": 26.989543693510765,
+          "working_capital_usd": 1411.579406330809
+        },
+        {
+          "service_level": 0.95,
+          "z": 1.6448536269514722,
+          "safety_stock_units": 34.64070430530907,
+          "working_capital_usd": 1811.742553836733
+        },
+        {
+          "service_level": 0.99,
+          "z": 2.3263478740408408,
+          "safety_stock_units": 48.99300916233483,
+          "working_capital_usd": 2562.382068147243
+        }
+      ]
+    },
+    {
+      "category": "Tops & Tees",
+      "inputs": {
+        "mean_daily_demand_units": 19.59183229308517,
+        "sigma_demand_units_per_day": 6.375146407151576,
+        "mean_lead_time_days": 1.465186925780099,
+        "sd_lead_time_days": 0.8575467369753745,
+        "service_level": 0.95,
+        "z": 1.6448536269514722,
+        "avg_unit_cost_usd": 23.513783386126107
+      },
+      "variance_decomposition": {
+        "demand_term": 59.54884748845341,
+        "lead_time_term": 282.2706391360912,
+        "demand_share_pct": 17.421138881371622,
+        "lead_time_share_pct": 82.57886111862838,
+        "caveat": "The lead-time term rests on fulfillment_hours, which Phase 2 showed to be a synthetic discrete-uniform draw over 0-71h. That term is NON-INFERENTIAL: the arithmetic is correct and the method transfers, but its magnitude reflects the data generator, not a real supplier. Only the demand term rests on observed behaviour."
+      },
+      "policy": {
+        "safety_stock_units": 30.410647387375548,
+        "safety_stock_demand_only_units": 12.692989975624782,
+        "safety_stock_demand_only_working_capital_usd": 298.4602168091112,
+        "reorder_point_units": 59.11634391528027,
+        "cycle_stock_units": 28.705696527904724,
+        "eoq_units": 604.1062459532105,
+        "annual_demand_units": 7151.018786976087,
+        "safety_stock_working_capital_usd": 715.0693752986105,
+        "days_of_cover": 1.552210478961114
+      },
+      "service_level_sensitivity": [
+        {
+          "service_level": 0.9,
+          "z": 1.2815515655446004,
+          "safety_stock_units": 23.693787781437496,
+          "working_capital_usd": 557.1305934895628
+        },
+        {
+          "service_level": 0.95,
+          "z": 1.6448536269514722,
+          "safety_stock_units": 30.410647387375548,
+          "working_capital_usd": 715.0693752986105
+        },
+        {
+          "service_level": 0.99,
+          "z": 2.3263478740408408,
+          "safety_stock_units": 43.01035893932096,
+          "working_capital_usd": 1011.3362634587256
+        }
+      ]
+    }
+  ],
+  "total_safety_stock_working_capital_usd": 3265.2667949428455,
+  "generated_at_utc": "2026-08-13T17:13:06.037083+00:00",
+  "analysis_date_utc": "2026-08-13 00:00:00+00:00"
+}

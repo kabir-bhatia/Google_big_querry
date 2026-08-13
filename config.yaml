@@ -1,0 +1,54 @@
+# TheLook eCommerce Analytics — central configuration
+# Every SQL script and Python module reads from this file. Nothing is hard-coded
+# in two places, so a fork of this repo only needs edits here.
+
+project:
+  gcp_project_id: claude-code-kabir-6035
+  source_dataset: bigquery-public-data.thelook_ecommerce
+  target_dataset: thelook_analytics
+  location: US                     # must match the public dataset's location
+
+analysis:
+  # PINNED SNAPSHOT BOUNDARY.
+  # TheLook is a continuously regenerated dataset whose events table extends into
+  # the future (max observed: 2026-08-16). Every view and script filters to
+  # created_at < analysis_date_utc so results are byte-for-byte reproducible.
+  # Bump this deliberately to refresh the analysis; never leave it floating.
+  analysis_date_utc: "2026-08-13 00:00:00+00:00"
+
+  # Gap-and-island sessionization: a visitor's events separated by more than this
+  # many minutes of inactivity are treated as separate visits.
+  session_inactivity_gap_minutes: 30
+
+  # An order is attributed to a session if it lands inside the session window
+  # extended by this buffer (checkout can complete after the last tracked event).
+  order_attribution_buffer_hours: 1
+
+supply_chain:
+  primary_service_level: 0.95
+  service_levels: [0.90, 0.95, 0.99]
+  # Freight proxy used to price sub-optimal distribution-center allocation.
+  # Ground parcel, USD per kilometre per unit shipped.
+  freight_cost_per_km_usd: 0.012
+  holding_cost_rate_annual: 0.25   # % of unit cost per year to hold inventory
+  order_placement_cost_usd: 150.0  # fixed cost per replenishment order (EOQ input)
+
+forecast:
+  horizon_days: 90
+  holdout_days: 90
+  seasonal_period: 7               # weekly seasonality on daily data
+  top_n_categories: 3
+
+stats:
+  alpha: 0.05
+  ab_test:
+    treatment: "Adwords"
+    control: "Organic"
+  logistics_test:
+    dc_a: "Memphis TN"
+    dc_b: "Houston TX"
+
+paths:
+  cache_dir: "data/cache"
+  results_dir: "outputs/results"
+  figures_dir: "outputs/figures"

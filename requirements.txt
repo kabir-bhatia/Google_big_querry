@@ -1,0 +1,15 @@
+# Core analysis
+pandas>=2.2
+numpy>=1.26
+scipy>=1.13
+statsmodels>=0.14
+
+# BigQuery access (Application Default Credentials)
+google-cloud-bigquery>=3.25
+google-auth>=2.30
+db-dtypes>=1.2
+pyarrow>=16.0
+
+# Config + visuals
+pyyaml>=6.0
+matplotlib>=3.8

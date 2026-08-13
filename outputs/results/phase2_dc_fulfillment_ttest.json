@@ -1,0 +1,64 @@
+{
+  "test": "welch_independent_t_test",
+  "hypothesis": {
+    "H0": "mean fulfillment_hours(Memphis TN) == mean(Houston TX)",
+    "H1": "two-sided difference",
+    "alpha": 0.05
+  },
+  "groups": {
+    "Memphis TN": {
+      "n": 15492,
+      "mean_hours": 35.46456235476375,
+      "sd": 20.761939538854854,
+      "median": 35.0
+    },
+    "Houston TX": {
+      "n": 14822,
+      "mean_hours": 35.58419916340575,
+      "sd": 20.765770395607124,
+      "median": 35.0
+    }
+  },
+  "assumption_checks": {
+    "levene_W": 0.20507336877668988,
+    "levene_p": 0.6506598022203662,
+    "variances_equal": true,
+    "shapiro_p_a": 4.058858773107221e-37,
+    "shapiro_p_b": 1.9317692949071024e-36,
+    "test_chosen": "Welch (equal_var=False)",
+    "distribution_shape": {
+      "skewness": 0.0012268571516541346,
+      "excess_kurtosis": -1.1940617112566567,
+      "uniform_reference_excess_kurtosis": -1.2,
+      "n_distinct_values": 72,
+      "min": 0.0,
+      "max": 71.0,
+      "ks_vs_uniform_statistic": 0.016523351879952797,
+      "ks_vs_uniform_p": 1.2796883178290244e-07,
+      "is_discrete_uniform": true,
+      "note": "fulfillment_hours is a synthetic discrete-uniform draw over integer hours, not an observed operational distribution."
+    }
+  },
+  "statistics": {
+    "mean_difference_hours": -0.11963680864199944,
+    "se_difference": 0.2385741298814178,
+    "t_statistic": -0.5014659749632719,
+    "welch_df": 30252.35980174621,
+    "p_value": 0.6160468671320634,
+    "ci_lower": -0.5872522196345382,
+    "ci_upper": 0.3479786023505394,
+    "cohens_d": -0.005761793860652507
+  },
+  "cross_check": {
+    "scipy_t": -0.5014659749632719,
+    "scipy_p": 0.6160468671320634,
+    "matches_manual": true,
+    "mannwhitney_U": 114434173.0,
+    "mannwhitney_p": 0.62053779624872
+  },
+  "effect_size_label": "negligible",
+  "interpretation": "p = 0.6160 >= alpha = 0.05. We FAIL TO REJECT the null hypothesis: the data are consistent with no difference. Note this is an absence of evidence, not evidence of absence.",
+  "business_verdict": "The 95% CI for the difference, [-0.587, +0.348] hours, contains zero. Across 30,314 shipments there is no detectable difference in fulfillment speed between Memphis TN and Houston TX. That null result must be read with care: profiling shows fulfillment_hours is a DISCRETE UNIFORM draw over integer hours 0-71 (skew ~0.00, excess kurtosis ~-1.19 against uniform's exact -1.20). Both samples are drawn from the same synthetic distribution, so this test confirms the generator has no DC-level effect built in -- it is NOT evidence about real warehouse performance, and no staffing or process decision should rest on it. The methodology is the transferable part here. The genuinely actionable logistics signal in this dataset is the excess-distance model, which is computed from real customer and DC coordinates rather than a random draw.",
+  "generated_at_utc": "2026-08-13T16:51:04.861563+00:00",
+  "analysis_date_utc": "2026-08-13 00:00:00+00:00"
+}
